@@ -24,6 +24,7 @@ api_router = APIRouter(prefix="/api")
 # Models
 class ChatRequest(BaseModel):
     message: str
+    personality: str = "Sen 7/B Zeka adında yardımcı bir yapay zeka asistanısın. Kullanıcılara Türkçe olarak yardımcı ol."
 
 class ChatResponse(BaseModel):
     response: str
@@ -40,7 +41,7 @@ async def chat(request: ChatRequest):
         chat = LlmChat(
             api_key=os.environ.get('EMERGENT_LLM_KEY'),
             session_id=str(uuid.uuid4()),
-            system_message="Sen 7/B Zeka adında yardımcı bir yapay zeka asistanısın. Kullanıcılara Türkçe olarak yardımcı ol."
+            system_message=request.personality
         ).with_model("openai", "gpt-4o")
         
         # Create user message
